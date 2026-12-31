@@ -29,18 +29,19 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useTheme } from '@/context/theme-provider'
+import { useThemeColor } from '@/lib/theme-color'
 
 export function ThemeSwitch() {
   const { t } = useTranslation()
   const { theme, setTheme } = useTheme()
 
-  /* Update theme-color meta tag
-   * when theme is updated */
+  const background = useThemeColor('--background')
   useEffect(() => {
-    const themeColor = theme === 'dark' ? '#020817' : '#fff'
-    const metaThemeColor = document.querySelector("meta[name='theme-color']")
-    if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
-  }, [theme])
+    if (!background) return
+    document
+      .querySelector("meta[name='theme-color']")
+      ?.setAttribute('content', background)
+  }, [background])
 
   return (
     <DropdownMenu modal={false}>

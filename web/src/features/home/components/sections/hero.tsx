@@ -32,7 +32,7 @@ export function Hero(props: { isAuthenticated: boolean }) {
       <div className='mx-auto w-full max-w-7xl px-6 py-10 md:px-8 md:py-16'>
         <div className='max-w-lg md:w-[48%]'>
           {systemName === DEFAULT_SYSTEM_NAME && (
-            <p className='flex items-center gap-3 text-xs font-semibold tracking-[.23em]'>
+            <p className='text-primary flex items-center gap-3 text-xs font-semibold tracking-[.23em]'>
               <span className='h-px w-8 bg-current' /> SONGDU AI
             </p>
           )}
@@ -43,7 +43,7 @@ export function Hero(props: { isAuthenticated: boolean }) {
               viewBox='0 0 32 36'
               className='mt-[.12em] w-[.34em] shrink-0 -rotate-3'
             >
-              <rect x='1' y='1' width='30' height='34' rx='5' fill='#b84931' />
+              <rect x='1' y='1' width='30' height='34' rx='5' fill='#bc6046' />
               <path
                 d='M8 16l8-10 8 10m-17 5 9-10 9 10m-9-9v12M6 28q5-3 10-1t10-1'
                 stroke='#fff5df'
@@ -54,10 +54,10 @@ export function Hero(props: { isAuthenticated: boolean }) {
               />
             </svg>
           </h1>
-          <p className='mb-2 text-xl font-medium tracking-wide text-[#126857] sm:text-2xl dark:text-[#8fdfc5]'>
+          <p className='mb-2 text-xl font-medium tracking-wide sm:text-2xl'>
             {t('One API, multiple models')}
           </p>
-          <p className='text-base leading-8 opacity-85 sm:text-lg'>
+          <p className='text-muted-foreground text-base leading-8 sm:text-lg'>
             {t('Use one API key to access GPT, Claude and Gemini.')}
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-4 sm:gap-7'>

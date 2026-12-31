@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { readFileSync } from 'node:fs'
+
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
@@ -100,4 +102,44 @@ describe('resolveThemeColor', () => {
     expect(context.fillStyle).toBe('oklch(0.965 0 0)')
     expect(color).toBe('rgba(245, 245, 245, 1.00)')
   })
+})
+
+function luminance(hex: string) {
+  const [red, green, blue] = [1, 3, 5].map((start) => {
+    const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+}
+
+describe('Songdu default palette', () => {
+  const style = document.createElement('style')
+  style.textContent = readFileSync('src/styles/theme-presets.css', 'utf8')
+
+  afterEach(() => {
+    style.remove()
+    document.documentElement.classList.remove('light', 'dark')
+  })
+
+  test.each(['light', 'dark'])(
+    '%s mode keeps body text, muted labels and button text readable',
+    (mode) => {
+      document.head.append(style)
+      document.documentElement.classList.add(mode)
+      const palette = getComputedStyle(document.body)
+      for (const [text, surface] of [
+        ['--foreground', '--background'],
+        ['--muted-foreground', '--background'],
+        ['--muted-foreground', '--card'],
+        ['--primary', '--background'],
+        ['--primary-foreground', '--primary'],
+        ['--accent-foreground', '--accent'],
+      ]) {
+        const a = luminance(palette.getPropertyValue(text).trim())
+        const b = luminance(palette.getPropertyValue(surface).trim())
+        const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+        expect(contrast, `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  )
 })

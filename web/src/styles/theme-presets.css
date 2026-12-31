@@ -745,15 +745,25 @@ For commercial licensing, please contact support@quantumnous.com
 
 /* Songdu defaults. Explicit user-selected palettes retain their own colors. */
 body:not([data-theme-preset]) {
-  --background: #faf9f4;
-  --foreground: #183c35;
-  --primary: #10594e;
-  --primary-foreground: #fffdf3;
-  --muted-foreground: #536b64;
-  --accent: #e3eee7;
-  --accent-foreground: #104f44;
+  --background: #f8fafb;
+  --foreground: #1c3040;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #17536b;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eff3;
+  --secondary-foreground: var(--foreground);
+  --muted: #edf2f5;
+  --muted-foreground: #526574;
+  --accent: #dfeef3;
+  --accent-foreground: #16495e;
+  --border: #dfe7ec;
+  --input: #cfdce3;
   --ring: var(--primary);
-  --sidebar: #f4f5ee;
+  --sidebar: #f0f5f7;
+  --sidebar-border: var(--border);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -762,12 +772,18 @@ body:not([data-theme-preset]) {
   --sidebar-ring: var(--ring);
 }
 .dark body:not([data-theme-preset]) {
-  --background: #102523;
-  --foreground: #eff7ee;
-  --primary: #97decb;
-  --primary-foreground: #102523;
-  --muted-foreground: #aec7be;
-  --accent: #23453e;
-  --accent-foreground: #e5f5ec;
-  --sidebar: #112d29;
+  --background: #101b26;
+  --foreground: #e3edf4;
+  --card: #182633;
+  --popover: #1e3040;
+  --primary: #94cbdc;
+  --primary-foreground: #0f2733;
+  --secondary: #223646;
+  --muted: #1e2f3e;
+  --muted-foreground: #afc1cf;
+  --accent: #234254;
+  --accent-foreground: #d5eef6;
+  --border: #2a3d4c;
+  --input: #3b5262;
+  --sidebar: #14222f;
 }
