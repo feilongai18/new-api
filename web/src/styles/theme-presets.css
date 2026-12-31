@@ -428,8 +428,8 @@ For commercial licensing, please contact support@quantumnous.com
  *     cards/borders rather than tinting them with the clay accent).
  *   - `simple-large`: keeps intentionally neutral, high-contrast surfaces. */
 [data-theme-preset]:not([data-theme-preset='default']):not(
-  [data-theme-preset='anthropic']
-):not([data-theme-preset='simple-large']) {
+    [data-theme-preset='anthropic']
+  ):not([data-theme-preset='simple-large']) {
   --card: color-mix(in oklch, var(--primary) 3%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 5%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 7%, var(--background));
@@ -741,4 +741,33 @@ For commercial licensing, please contact support@quantumnous.com
     margin-inline: auto;
     width: 100%;
   }
+}
+
+/* Songdu defaults. Explicit user-selected palettes retain their own colors. */
+body:not([data-theme-preset]) {
+  --background: #faf9f4;
+  --foreground: #183c35;
+  --primary: #10594e;
+  --primary-foreground: #fffdf3;
+  --muted-foreground: #536b64;
+  --accent: #e3eee7;
+  --accent-foreground: #104f44;
+  --ring: var(--primary);
+  --sidebar: #f4f5ee;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-ring: var(--ring);
+}
+.dark body:not([data-theme-preset]) {
+  --background: #102523;
+  --foreground: #eff7ee;
+  --primary: #97decb;
+  --primary-foreground: #102523;
+  --muted-foreground: #aec7be;
+  --accent: #23453e;
+  --accent-foreground: #e5f5ec;
+  --sidebar: #112d29;
 }

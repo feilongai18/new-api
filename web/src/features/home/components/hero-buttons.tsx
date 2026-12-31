@@ -16,38 +16,38 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { ArrowRight02Icon, GridViewIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
+import { useTopNavLinks } from '@/hooks/use-top-nav-links'
 
-interface HeroButtonsProps {
-  isAuthenticated: boolean
-}
-
-/**
- * Hero section action buttons
- */
-export function HeroButtons({ isAuthenticated }: HeroButtonsProps) {
+export function HeroButtons(props: { isAuthenticated: boolean }) {
   const { t } = useTranslation()
-  if (isAuthenticated) {
-    return (
-      <Button size='lg' render={<Link to='/dashboard' />}>
-        {t('Go to Dashboard')} <ArrowRight className='ml-2 h-5 w-5' />
-      </Button>
-    )
-  }
+  const pricing = useTopNavLinks().find((link) => link.href === '/pricing')
 
   return (
     <>
-      <Button size='lg' render={<Link to='/sign-up' />}>
-        {t('Get Started')}
-        <ArrowRight className='ml-2 h-5 w-5' />
+      <Button
+        size='lg'
+        className='h-12 gap-4 rounded-full px-6 text-sm has-data-[icon=inline-end]:pr-6'
+        render={<Link to={props.isAuthenticated ? '/dashboard' : '/sign-in'} />}
+      >
+        {props.isAuthenticated ? t('Go to Dashboard') : t('Get Started')}
+        <HugeiconsIcon icon={ArrowRight02Icon} data-icon='inline-end' />
       </Button>
-      <Button size='lg' variant='outline' render={<Link to='/sign-in' />}>
-        {t('Sign In')}
-      </Button>
+      {pricing && !pricing.requiresAuth && (
+        <Button
+          variant='ghost'
+          className='h-11 rounded-full text-sm'
+          render={<Link to='/pricing' />}
+        >
+          <HugeiconsIcon icon={GridViewIcon} data-icon='inline-start' />
+          {pricing.title}
+        </Button>
+      )}
     </>
   )
 }

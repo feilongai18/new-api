@@ -745,3 +745,60 @@ For commercial licensing, please contact support@quantumnous.com
     display: none;
   }
 }
+
+/* The public site and account pages share the same landscape. */
+.songdu-hero {
+  min-height: clamp(490px, 39vw, 760px);
+  background: #fbf1df;
+  color: #183c35;
+}
+.songdu-hero h1 {
+  font-family: 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+}
+.songdu-hero::before,
+.songdu-auth::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('../assets/songdu.webp') center / cover no-repeat;
+}
+.songdu-hero::before {
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, #faf5eadd, transparent 65%),
+    url('../assets/songdu.webp');
+}
+.dark .songdu-hero {
+  background: #102523;
+  color: #eff7ee;
+}
+.dark .songdu-hero::before {
+  background-image:
+    linear-gradient(90deg, #102523 5%, #102523eb 35%, #10252338 80%),
+    url('../assets/songdu.webp');
+}
+.songdu-auth::before {
+  background-position: right bottom;
+  opacity: 0.28;
+}
+.dark .songdu-auth::before {
+  opacity: 0.15;
+}
+
+@media (width < 48rem) {
+  .songdu-hero {
+    padding-bottom: 62vw;
+  }
+  .songdu-hero::before {
+    top: auto;
+    height: 63vw;
+    background-position: right bottom;
+    background-image:
+      linear-gradient(#fbf1df, transparent 32%), url('../assets/songdu.webp');
+  }
+  .dark .songdu-hero::before {
+    background-image:
+      linear-gradient(#102523, #10252333 40%), url('../assets/songdu.webp');
+  }
+}
